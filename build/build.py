@@ -1,5 +1,5 @@
 import json,glob,re,os,urllib.parse,collections
-OUT='/home/user/urban-exam/data'
+OUT='/home/user/urban_master/data'
 qs=json.load(open('qs1.json')); freq=json.load(open('freq.json'))
 art={l.split()[0]:l.split()[1] for l in open('../list.txt',encoding='utf-8')}
 def law(name,a):
