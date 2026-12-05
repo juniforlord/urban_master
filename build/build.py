@@ -1,6 +1,7 @@
 import json,glob,re,os,urllib.parse,collections
 OUT='/home/user/urban_master/data'
-qs=json.load(open('qs1.json')); freq=json.load(open('freq.json'))
+YMIN=2017  # 최근 10년(2017~)만 수록
+qs=[q for q in json.load(open('qs1.json')) if q['y']>=YMIN]; freq=json.load(open('freq.json'))
 art={l.split()[0]:l.split()[1] for l in open('../list.txt',encoding='utf-8')}
 def law(name,a):
     return 'https://www.law.go.kr/법령/'+name.replace(' ','')+('/'+a if a else '')
@@ -39,7 +40,7 @@ rounds=collections.OrderedDict()
 for q in qs: rounds.setdefault(q['r'],q['y'])
 meta={'rounds':[{'r':r,'y':y,'art':art.get(str(r))} for r,y in rounds.items()],
       'cats':[c for c,_ in collections.Counter(q['c'] for q in qs).most_common()],
-      'n':len(qs),'answered':len(ids),'built':'2026-12-04'}
+      'n':len(qs),'answered':len(ids),'built':'2026-12-05'}
 # lookup art ids
 lst=[l.split(None,1) for l in open('../list.txt',encoding='utf-8')]
 for m in meta['rounds']:

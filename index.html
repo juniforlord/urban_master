@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>도시계획기술사 기출 20년</title>
+<title>도시계획기술사 기출 10년</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
 <body>
 <header>
  <div class="hd">
-  <div class="brand">도시계획기술사 기출 20년<small>큐넷 원문 · 제81회(2007) ~ 제140회(2026)</small></div>
+  <div class="brand">도시계획기술사 기출 10년<small>큐넷 원문 · 제111회(2017) ~ 제140회(2026)</small></div>
   <nav aria-label="메뉴">
    <button data-v="year">연도별</button><button data-v="topic">주제별</button><button data-v="freq">빈도별</button><button data-v="saved">저장</button>
   </nav>
@@ -190,7 +190,7 @@ function vFreq(){
   <span class="fs"><b>${f.n}</b>문항 · ${f.rounds}개 회차<br>최근5년 ${f.recent} · ${f.first}–${f.last}</span></button>
   ${o?`<div class="fl">${f.ids.map(id=>Q[id]).sort((a,b)=>b.r-a.r).map(q=>qItem(q,true)).join('')}</div>`:''}</div>`}).join('');
  const tot=D.q.length;
- return `<h1>빈도별 출제 키워드</h1><p class="lead">20년(56개 회차, ${tot}문항)에서 키워드가 들어간 문항 수 순위입니다. 한 문항에 여러 키워드가 있으면 각각 셉니다. 키워드를 누르면 해당 문항이 펼쳐집니다.</p>
+ return `<h1>빈도별 출제 키워드</h1><p class="lead">최근 10년(${D.meta.rounds.length}개 회차, ${tot}문항)에서 키워드가 들어간 문항 수 순위입니다. 한 문항에 여러 키워드가 있으면 각각 셉니다. 키워드를 누르면 해당 문항이 펼쳐집니다.</p>
  <div class="key"><span><i style="background:var(--ink)"></i>전체 출제</span><span><i style="background:var(--acc)"></i>최근 5년(2022~2026)</span></div>${rows}`}
 function vSaved(){
  const s=[...saved].map(id=>Q[id]).filter(Boolean).sort((a,b)=>b.r-a.r);
@@ -235,7 +235,7 @@ async function fillPane(){
  const fig=q.fig?`<div class="fig">${esc(q.fig)}</div>`:'';
  if(tab==='a'){
   if(A){const pg=pages(A.b);body=`<article class="sheet">${fig}<div class="qtl">제${q.r}회 ${q.s}교시 ${q.n}번. ${esc(q.t)}</div>${md(A.b)}<div class="len">분량 약 ${pg.toFixed(1)}쪽(A4, 줄 38행 기준) · ${q.s<=2?'개조식':'약술식'}</div></article>`}
-  else body=`<div class="empty">${fig}이 문제의 모범답안은 아직 수록되지 않았습니다. 현재 답안 수록: 제140회 전 문항(${D.meta.answered}개). ‘유사 기출’ 탭에서 같은 주제의 다른 문제를 함께 보세요.</div>`}
+  else body=`<div class="empty">${fig}이 문제의 모범답안은 아직 수록되지 않았습니다. 현재 답안 수록: ${D.meta.answered}문항(최신 회차부터 순차 추가). ‘유사 기출’ 탭에서 같은 주제의 다른 문제를 함께 보세요.</div>`}
  else if(tab==='r'){
   if(A&&A.r.length){body=`<div class="refs">${A.r.map(r=>`<div class="ref"><b>${esc(r.k)}</b><div>${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}${r.u2?` · <a href="${esc(r.u2)}" target="_blank" rel="noopener">RISS 논문 검색</a>`:''}</div></div>`).join('')}
   ${A.tr?`<div class="trend"><b>최근 동향</b><br>${esc(A.tr)}</div>`:''}<p class="note">법령 링크는 국가법령정보센터 현행 조문, 국토연구원·논문 항목은 검색어와 검색 링크입니다.</p></div>`}
